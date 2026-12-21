@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huzaifa Kabir | Full Stack Developer</title>
+<meta name="description" content="Huzaifa Kabir is a full stack developer who ships live web platforms: CRM portals, lead-enquiry sites and admin dashboards. Open to work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Bootstrap 5 grid system (layout only). All visual design lives in the <style> block below. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap-grid.min.css">
+<!-- Only show the loader intro when motion is allowed -->
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pre-on")</script>
+
+<style>
+/* ---------- Palette: ink + ivory, violet as the signature, peach and teal as small supporting notes ---------- */
+:root{
+  --bg:#09090d; --panel:#111118; --line:rgba(245,243,238,.1);
+  --text:#F5F3EE; --muted:#9b99a9;
+  --acc:#8B7BFF; --peach:#FF9F6B; --teal:#4DD6C1; --ok:#4ADE80;
+  --display:"Syne",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:var(--body);color:var(--text);background:var(--bg);line-height:1.6;font-size:1.0625rem;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{padding-inline:var(--pad);max-width:1400px;margin-inline:auto}
+section{padding-block:clamp(80px,12vw,160px)}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(2.2rem,5.6vw,4.6rem);max-width:17ch}
+.mono{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.mask>span{display:inline-block;will-change:transform}
+
+/* ---------- Loader, cursor, progress, nav ---------- */
+.pre{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);flex-direction:column;justify-content:space-between;padding:32px var(--pad);will-change:transform}
+.pre-on .pre{display:flex;animation:preOut .01s 4.5s forwards}   /* safety: never trap the page if scripts fail */
+@keyframes preOut{to{visibility:hidden}}
+.pre strong{font-family:var(--display);font-size:clamp(5rem,18vw,14rem);line-height:.8;align-self:flex-end}
+.ring{position:fixed;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--acc);border-radius:50%;pointer-events:none;z-index:95;opacity:0;mix-blend-mode:difference}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--acc),var(--peach));transform:scaleX(0);transform-origin:0 50%;z-index:100}
+.pillnav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:4px;padding:7px 8px 7px 20px;background:rgba(17,17,24,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:999px;max-width:calc(100% - 24px)}
+.pillnav .logo{font-family:var(--display);font-weight:700;margin-right:10px;white-space:nowrap}
+.pillnav .l{padding:8px 14px;font-size:.92rem;color:var(--muted);border-radius:999px;transition:color .2s,background .2s}
+.pillnav .l:hover,.pillnav .l.on{color:var(--text)}
+.pillnav .l.on{background:rgba(245,243,238,.08)}
+.pillnav .hire{padding:9px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;font-size:.92rem}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.6,0,.2,1)}
+.ul:hover{background-size:100% 1px}
+
+/* ---------- Buttons ---------- */
+.btn2{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:600;border:1px solid var(--line);cursor:pointer;will-change:transform;transition:background .25s,color .25s,border-color .25s}
+.btn2.primary{background:var(--acc);color:#0a0a10;border-color:var(--acc)}
+.btn2.primary:hover{background:var(--text);border-color:var(--text)}
+.btn2.ghost:hover{border-color:var(--text)}
+.btn2 svg{width:16px;height:16px;transition:transform .3s}
+.btn2:hover svg{transform:translate(3px,-3px)}
+
+/* ---------- Spotlight panels: a soft light follows the pointer ---------- */
+.spot{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.spot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(139,123,255,.2),transparent 45%)}
+.spot:hover::after{opacity:1}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:120px;padding-bottom:80px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%);opacity:.5}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;will-change:transform}
+.orb.a{width:44vw;height:44vw;background:var(--acc);opacity:.32;top:-14vw;right:-8vw}
+.orb.b{width:30vw;height:30vw;background:var(--peach);opacity:.2;bottom:-8vw;left:18vw}
+.orb.c{width:26vw;height:26vw;background:var(--teal);opacity:.14;top:20vh;left:-10vw}
+.glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(139,123,255,.22),transparent 65%);pointer-events:none;will-change:transform}
+.bgname{position:absolute;left:0;bottom:-.12em;font-family:var(--display);font-weight:800;font-size:clamp(6rem,23vw,21rem);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(245,243,238,.09);pointer-events:none;will-change:transform}
+.hero .wrap{position:relative;width:100%}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(17,17,24,.55);margin-bottom:32px;color:var(--text)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(2.8rem,8.4vw,8rem);max-width:14ch;font-weight:800}
+.role{display:flex;align-items:center;gap:14px;margin:28px 0 0;font-family:var(--mono);font-size:clamp(.9rem,1.6vw,1.1rem);color:var(--muted)}
+.role::before{content:"";width:36px;height:1px;background:var(--acc)}
+.rot{position:relative;display:inline-block;height:1.5em;overflow:hidden;min-width:18ch;color:var(--text)}
+.rot b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap}
+.rot b+b{visibility:hidden}
+.hero .sub{max-width:54ch;color:var(--muted);margin:24px 0 40px;font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+
+/* ---------- Skills marquee ---------- */
+.mq{border-block:1px solid var(--line);padding:22px 0;overflow:hidden}
+.mq-track{display:flex;flex-wrap:wrap;gap:12px 44px;padding-inline:var(--pad);font-family:var(--display);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mq.run .mq-track{flex-wrap:nowrap;width:max-content;padding:0}
+.mq-track span{display:inline-flex;align-items:center;gap:44px}
+.mq-track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.mq-track span:nth-child(3n)::after{background:var(--peach)}
+.mq-track span:nth-child(3n+1)::after{background:var(--teal)}
+
+/* ---------- About bento ---------- */
+.bento{margin-top:56px}
+.tile{padding:clamp(22px,3vw,34px);height:100%}
+.tile h3{font-family:var(--body);font-size:.95rem;letter-spacing:0;font-weight:500;color:var(--muted);margin-bottom:16px}
+.bio p{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.bio p+p{font-family:var(--body);font-size:1.05rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:22px;max-width:60ch}
+.metric strong{display:block;font-family:var(--display);font-size:clamp(3rem,6vw,5rem);letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+.metric span{color:var(--muted);font-size:.95rem}
+.m1 strong{color:var(--acc)}.m2 strong{color:var(--peach)}.m3 strong{color:var(--teal)}
+.langs li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.langs li:last-child{border:0}
+.langs li span:last-child{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.84rem;padding:7px 13px;border:1px solid var(--line);border-radius:10px;transition:transform .25s,border-color .25s,color .25s}
+.chip:hover{transform:translateY(-3px);border-color:var(--acc);color:var(--acc)}
+.tile.big .chip{font-size:1.05rem;padding:9px 18px}
+.strength h3{font-family:var(--display);font-size:1.2rem;letter-spacing:-.01em;color:var(--text);margin-bottom:8px}
+.strength p{color:var(--muted);font-size:.95rem}
+
+/* ---------- Timeline ---------- */
+.tl{position:relative;margin-top:64px;padding-left:40px}
+.tl .rail,.tl .fill{position:absolute;left:5px;top:6px;bottom:6px;width:1px}
+.tl .rail{background:var(--line)}
+.tl .fill{background:linear-gradient(var(--acc),var(--peach));transform:scaleY(0);transform-origin:50% 0}
+.job{position:relative;margin-bottom:28px;max-width:820px;padding:clamp(22px,3vw,34px)}
+.job::before{content:"";position:absolute;left:-40px;top:34px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);z-index:2}
+.job h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:10px 0 4px}
+.job .org{color:var(--muted);margin-bottom:16px}
+.job li{position:relative;padding-left:20px;margin-bottom:10px;color:#d4d1da}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--acc)}
+
+/* ---------- Projects ---------- */
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.pc{display:none;font-family:var(--display);font-size:clamp(1.4rem,3vw,2.4rem);font-weight:700}
+.pline{display:none;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;margin:0 var(--pad) 24px}
+.work .track{padding-inline:calc(var(--pad) - 12px)}
+.work .track>*{padding:12px}
+.card{height:100%;padding:20px;display:flex;flex-direction:column;gap:20px;will-change:transform}
+.shot{--c:var(--acc);border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:flex;flex-direction:column;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--bg)),var(--bg) 70%)}
+.shot .top{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.shot .top i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.shot .top span{margin-left:8px;font-family:var(--mono);font-size:.7rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot .ui{flex:1;padding:16px;display:grid;gap:8px;align-content:start}
+.shot em{display:block;height:9px;border-radius:5px;background:var(--line)}
+.shot em.g{background:var(--c);width:36%}
+.card h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+.card .kind{color:var(--muted);font-size:.95rem;margin-top:-12px}
+.card li{position:relative;padding-left:18px;margin-bottom:8px;color:#d4d1da;font-size:.98rem}
+.card li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--acc)}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:6px;font-weight:500}
+html.hscroll .work{height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:0;overflow:hidden}
+html.hscroll .work-head{margin-bottom:20px}
+html.hscroll .pc,html.hscroll .pline{display:block}
+html.hscroll .track{flex-wrap:nowrap;width:max-content;padding-inline:calc(var(--pad) - 14px)}
+html.hscroll .track>*{flex:none;width:min(46vw,560px);max-width:none;padding:14px}
+html.hscroll .shot{aspect-ratio:16/7.5}
+
+/* ---------- Contact + footer ---------- */
+.contact h2{font-size:clamp(2.6rem,8vw,7rem);max-width:13ch}
+.mail{display:inline-block;margin:40px 0 36px;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,4.2vw,3.6rem);letter-spacing:-.03em;word-break:break-all}
+.mail.ul{background-image:linear-gradient(var(--acc),var(--acc));background-size:100% 3px;padding-bottom:6px}
+.mail:hover{color:var(--acc)}
+.contact .cta{margin-bottom:64px}
+.links{border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:1.1rem;transition:padding .3s}
+.links a:hover{padding-left:14px}
+.links a span:first-child{color:var(--muted)}
+.links a:hover span:last-child{color:var(--acc)}
+footer{padding:32px var(--pad);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:640px){.pillnav .l{display:none}.rot{min-width:14ch}}
+</style>
+</head>
+
+<body>
+<div class="pre" aria-hidden="true"><span class="mono">Huzaifa Kabir / Portfolio</span><strong id="pn">0</strong></div>
+<div class="ring" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"></div>
+
+<nav class="pillnav" aria-label="Primary">
+  <a class="logo" href="#top">Huzaifa Kabir</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#work">Projects</a>
+  <a class="hire" href="#contact">Hire me</a>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="glow"></div>
+    <div class="bgname" aria-hidden="true">HUZAIFA KABIR</div>
+    <div class="wrap">
+      <div class="status mono" data-hero-fade><i></i>Open to work</div>
+      <h1 data-split>I turn client briefs into live web platforms.</h1>
+      <div class="role" data-hero-fade>
+        <span class="rot"><b>Full stack developer</b><b>Python and Django builder</b><b>AI-assisted developer</b></span>
+      </div>
+      <p class="sub" data-hero-fade>BS Software Engineering student who designs the interface, writes the server logic and connects the database, then ships it to real clients.</p>
+      <div class="cta" data-hero-fade>
+        <a class="btn2 primary mag" href="#work">View work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+        <a class="btn2 ghost mag" href="Huzaifa_Kabir_CV.pdf" download>Download resume</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SKILLS MARQUEE (speeds up while you scroll) -->
+  <div class="mq" aria-label="Skills">
+    <div class="mq-track">
+      <span>Python</span><span>JavaScript</span><span>SQL</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>Django</span><span>MySQL</span><span>PostgreSQL</span><span>Git</span><span>GitHub</span><span>ChatGPT</span><span>Claude</span><span>Cursor</span><span>Gemini</span>
+    </div>
+  </div>
+
+  <!-- ABOUT + SKILLS: one asymmetric bento on the Bootstrap grid -->
+  <section id="about">
+    <div class="wrap">
+      <h2 data-split>Frontend, backend and database in one skill set.</h2>
+      <div class="row g-3 bento">
+        <div class="col-12 col-lg-8" data-reveal><div class="tile spot bio">
+          <p>I’m a full stack developer and BS Software Engineering student who has delivered live web platforms for a UK-based client: a password-protected CRM portal and a lead-enquiry website with an admin dashboard.</p>
+          <p>An AI-assisted workflow with ChatGPT, Claude, Cursor and Gemini speeds up how I build, debug and deliver. I’m open to work.</p>
+        </div></div>
+        <div class="col-12 col-lg-4" data-reveal><div class="tile spot">
+          <h3>Languages I speak</h3>
+          <ul class="langs"><li><span>Urdu</span><span>Native</span></li><li><span>Punjabi</span><span>Fluent</span></li><li><span>English</span><span>Fluent, professional</span></li></ul>
+        </div></div>
+
+        <div class="col-12 col-md-4" data-reveal><div class="tile spot metric m1"><strong data-count="2">0</strong><span>live platforms for a UK client</span></div></div>
+        <div class="col-12 col-md-4" data-reveal><div class="tile spot metric m2"><strong data-count="3">0</strong><span>projects shipped</span></div></div>
+        <div class="col-12 col-md-4" data-reveal><div class="tile spot metric m3"><strong data-count="4">0</strong><span>AI tools used daily</span></div></div>
+
+        <div class="col-12 col-md-7" data-reveal><div class="tile spot big"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div></div></div>
+        <div class="col-12 col-md-5" data-reveal><div class="tile spot"><h3>Frontend</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span></div></div></div>
+        <div class="col-12 col-md-5" data-reveal><div class="tile spot"><h3>Backend and databases</h3><div class="chips"><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span></div></div></div>
+        <div class="col-12 col-md-7" data-reveal><div class="tile spot"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></div></div>
+        <div class="col-12" data-reveal><div class="tile spot"><h3>AI tools, daily use</h3><div class="chips"><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Cursor</span><span class="chip">Gemini</span></div></div></div>
+
+        <div class="col-6 col-lg-3" data-reveal><div class="tile spot strength"><h3>Real client delivery</h3><p>Live, secured web systems for a UK-based business.</p></div></div>
+        <div class="col-6 col-lg-3" data-reveal><div class="tile spot strength"><h3>End-to-end development</h3><p>Frontend, backend and database in one skill set.</p></div></div>
+        <div class="col-6 col-lg-3" data-reveal><div class="tile spot strength"><h3>AI-powered workflow</h3><p>AI tools daily to build faster and ship cleaner code.</p></div></div>
+        <div class="col-6 col-lg-3" data-reveal><div class="tile spot strength"><h3>Business awareness</h3><p>Understands client needs and lead-generation workflows.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <h2 data-split>Where I’ve worked and studied.</h2>
+      <div class="tl">
+        <div class="rail"></div><div class="fill"></div>
+        <article class="job spot" data-reveal>
+          <div class="mono">Aug 2026 to Sep 2026</div>
+          <h3>Full Stack Developer (Internship)</h3>
+          <div class="org">Technocations, Rawalpindi, Pakistan</div>
+          <ul>
+            <li>Developed web applications using Python, HTML, CSS, JavaScript and Bootstrap with SQL database back ends.</li>
+            <li>Built multiple projects end to end, covering interface design, server-side logic and database integration.</li>
+            <li>Applied AI-assisted development tools to speed up coding, debugging and delivery.</li>
+          </ul>
+        </article>
+        <article class="job spot" data-reveal>
+          <div class="mono">2023 to present (in progress)</div>
+          <h3>BS Software Engineering</h3>
+          <div class="org">Virtual University of Pakistan</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS: pinned horizontal scroll on wide screens, Bootstrap grid elsewhere -->
+  <section id="work" class="work">
+    <div class="wrap work-head">
+      <h2 data-split>Selected projects.</h2>
+      <div class="pc" id="pc">01 / 03</div>
+    </div>
+    <div class="pline" id="pline"></div>
+    <div class="track row g-0">
+      <!-- To add repo links later, replace the GitHub profile hrefs with repo URLs. -->
+      <div class="col-12 col-md-6"><article class="card spot">
+        <div class="shot" style="--c:#8B7BFF"><div class="top"><i></i><i></i><i></i><span>crm.housingdisrepair.tenantsaid.co.uk</span></div><div class="ui"><em class="g"></em><em></em><em></em><em style="width:70%"></em></div></div>
+        <h3>CRM Portal</h3><p class="kind">For a UK housing company</p>
+        <ul>
+          <li>Client relationship system to store, create, edit, delete and download client records.</li>
+          <li>Secure login and logout with password protection, and multi-user access control that allows or restricts each user.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div>
+        <div class="foot"><a class="ul" href="https://crm.housingdisrepair.tenantsaid.co.uk" target="_blank" rel="noopener">Live site</a><a class="ul" href="https://github.com/Huzaifa-Kabir" target="_blank" rel="noopener">GitHub</a></div>
+      </article></div>
+
+      <div class="col-12 col-md-6"><article class="card spot">
+        <div class="shot" style="--c:#FF9F6B"><div class="top"><i></i><i></i><i></i><span>tenantsaid.co.uk</span></div><div class="ui"><em class="g"></em><em style="width:80%"></em><em style="width:60%"></em><em></em></div></div>
+        <h3>Enquiry Website with Admin Dashboard</h3><p class="kind">For a UK company</p>
+        <ul>
+          <li>Company website presenting services, with an enquiry form so prospective clients can request contact.</li>
+          <li>Password-protected admin area where authorised staff view and follow up incoming enquiries.</li>
+        </ul>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+        <div class="foot"><a class="ul" href="https://tenantsaid.co.uk" target="_blank" rel="noopener">Live site</a><a class="ul" href="https://tenantsaid.co.uk/admin" target="_blank" rel="noopener">Admin login</a><a class="ul" href="https://github.com/Huzaifa-Kabir" target="_blank" rel="noopener">GitHub</a></div>
+      </article></div>
+
+      <div class="col-12 col-md-6"><article class="card spot">
+        <div class="shot" style="--c:#4DD6C1"><div class="top"><i></i><i></i><i></i><span>huzaifa-kabir.github.io/Huzaifa-Portfolio</span></div><div class="ui"><em class="g"></em><em></em><em style="width:55%"></em><em style="width:75%"></em></div></div>
+        <h3>Personal Portfolio Website</h3><p class="kind">Self-initiated</p>
+        <ul><li>Portfolio showcasing completed client work and projects to prospective employers and clients.</li></ul>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+        <div class="foot"><a class="ul" href="https://huzaifa-kabir.github.io/Huzaifa-Portfolio" target="_blank" rel="noopener">Live site</a><a class="ul" href="https://github.com/Huzaifa-Kabir" target="_blank" rel="noopener">GitHub</a></div>
+      </article></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <h2 data-split>Open to work. Let’s build something that ships.</h2>
+      <a class="mail ul" href="mailto:ha3498124@gmail.com" data-reveal>ha3498124@gmail.com</a>
+      <div class="cta" data-reveal>
+        <a class="btn2 primary mag" href="mailto:ha3498124@gmail.com">Email Huzaifa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+        <a class="btn2 ghost mag" href="Huzaifa_Kabir_CV.pdf" download>Download resume</a>
+      </div>
+      <div class="links" data-reveal>
+        <a href="tel:+923335336687"><span>Phone</span><span>+92 333 5336687</span></a>
+        <a href="https://linkedin.com/in/huzaifa-kabir" target="_blank" rel="noopener"><span>LinkedIn</span><span>linkedin.com/in/huzaifa-kabir</span></a>
+        <a href="https://github.com/Huzaifa-Kabir" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/Huzaifa-Kabir</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mono"><span>© 2026 Huzaifa Kabir</span><span>Based in Pakistan</span></footer>
+
+<!-- GSAP + plugins from CDN: the only library besides Bootstrap -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(pointer:fine)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* Smooth anchor scrolling (instant when reduced motion is on) */
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const t = $(a.getAttribute("href")); if (!t) return;
+  e.preventDefault();
+  gsap.to(window, { scrollTo: { y: t }, duration: reduced ? 0 : 1.1, ease: "power3.inOut" });
+}));
+
+/* Split headings into masked words so each can slide up */
+$$("[data-split]").forEach(el => {
+  el.setAttribute("aria-label", el.textContent.trim());
+  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="mask" aria-hidden="true"><span>${w}</span></span>`).join(" ");
+});
+
+/* Spotlight: a soft light follows the pointer inside panels */
+if (fine) $$(".spot").forEach(el => el.addEventListener("pointermove", e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  el.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));
+
+/* Active nav link follows the section in view */
+$$("main section[id]").forEach(sec => ScrollTrigger.create({
+  trigger: sec, start: "top 55%", end: "bottom 55%",
+  onToggle: s => s.isActive && $$(".pillnav .l").forEach(a => a.classList.toggle("on", a.hash === "#" + sec.id))
+}));
+
+if (reduced) {
+  $$("[data-count]").forEach(el => el.textContent = el.dataset.count);   // no animation: show final numbers
+} else {
+
+  /* Scroll progress bar (transform only) */
+  gsap.to(".bar", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .2 } });
+
+  /* Loader counter, curtain lift, then the hero choreography */
+  gsap.set(".hero .mask>span", { yPercent: 115 });
+  gsap.set("[data-hero-fade]", { opacity: 0, y: 24 });
+  const n = { v: 0 }, pn = $("#pn");
+  gsap.timeline({ delay: .1 })
+    .to(n, { v: 100, duration: 1.1, ease: "power2.inOut", onUpdate: () => pn.textContent = Math.round(n.v) })
+    .to(".pre", { yPercent: -100, duration: .8, ease: "power4.inOut" })
+    .to(".hero .mask>span", { yPercent: 0, duration: 1.1, stagger: .07, ease: "power4.out" }, "-=.3")
+    .to("[data-hero-fade]", { opacity: 1, y: 0, duration: .8, stagger: .1, ease: "power3.out" }, "-=.7");
+
+  /* Rotating role line */
+  const roles = $$(".rot b");
+  gsap.set(roles, { yPercent: 100, opacity: 0, visibility: "visible" });
+  gsap.set(roles[0], { yPercent: 0, opacity: 1 });
+  const rt = gsap.timeline({ repeat: -1, delay: 3.4 });
+  roles.forEach((r, i) => {
+    const next = roles[(i + 1) % roles.length];
+    rt.to(r, { yPercent: -100, opacity: 0, duration: .6, ease: "power3.in" }, "+=1.8")
+      .fromTo(next, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: "power3.out" }, "<.25");
+  });
+
+  /* Ambient hero motion: drifting orbs, scroll-driven outline name, pointer-following glow */
+  gsap.to(".orb.a", { x: -70, y: 60, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  gsap.to(".orb.b", { x: 80, y: -50, duration: 11, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  gsap.to(".orb.c", { x: 60, y: 70, duration: 13, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  gsap.to(".bgname", { xPercent: -22, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  if (fine) {
+    const gx = gsap.quickTo(".glow", "x", { duration: .9, ease: "power3" }), gy = gsap.quickTo(".glow", "y", { duration: .9, ease: "power3" });
+    $(".hero").addEventListener("pointermove", e => { const r = e.currentTarget.getBoundingClientRect(); gx(e.clientX - r.left); gy(e.clientY - r.top); });
+  }
+
+  /* Cursor ring that grows over interactive things */
+  if (fine) {
+    const ring = $(".ring"), rx = gsap.quickTo(ring, "x", { duration: .35, ease: "power3" }), ry = gsap.quickTo(ring, "y", { duration: .35, ease: "power3" });
+    addEventListener("pointermove", e => { ring.style.opacity = 1; rx(e.clientX); ry(e.clientY); });
+    document.addEventListener("pointerover", e => gsap.to(ring, { scale: e.target.closest("a,button,.card") ? 2.2 : 1, duration: .3, overwrite: "auto" }));
+  }
+
+  /* Skills marquee: loops forever and speeds up with scroll velocity */
+  const mq = $(".mq"), track = $(".mq-track");
+  mq.classList.add("run");
+  track.append(...[...track.children].map(c => c.cloneNode(true)));
+  const loop = gsap.to(track, { xPercent: -50, ease: "none", duration: 30, repeat: -1 });
+  ScrollTrigger.create({ onUpdate: s => loop.timeScale(1 + Math.min(Math.abs(s.getVelocity()) / 250, 6)) });
+  gsap.ticker.add(() => loop.timeScale(gsap.utils.interpolate(loop.timeScale(), 1, .04)));
+
+  /* Headings slide up word by word when they enter */
+  $$("h2[data-split]").forEach(h => gsap.from($$(".mask>span", h), { yPercent: 115, duration: .9, stagger: .06, ease: "power4.out", scrollTrigger: { trigger: h, start: "top 85%", once: true } }));
+
+  /* Fade-and-rise reveals, batched so neighbours stagger */
+  gsap.set("[data-reveal]", { opacity: 0, y: 36 });
+  ScrollTrigger.batch("[data-reveal]", { start: "top 90%", once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .08, overwrite: true }) });
+
+  /* Metric counters */
+  $$("[data-count]").forEach(el => {
+    const o = { v: 0 }, end = +el.dataset.count;
+    ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => gsap.to(o, { v: end, duration: 1.4, ease: "power2.out", onUpdate: () => el.textContent = Math.round(o.v) }) });
+  });
+
+  /* Timeline rail draws as you scroll */
+  gsap.to(".tl .fill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".tl", start: "top 70%", end: "bottom 60%", scrub: true } });
+
+  /* Magnetic buttons */
+  $$(".mag").forEach(b => {
+    const x = gsap.quickTo(b, "x", { duration: .5, ease: "power3" }), y = gsap.quickTo(b, "y", { duration: .5, ease: "power3" });
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .3); y((e.clientY - r.top - r.height / 2) * .4); });
+    b.addEventListener("pointerleave", () => { x(0); y(0); });
+  });
+
+  /* Project cards: hover tilt */
+  if (fine) $$(".card").forEach(c => {
+    gsap.set(c, { transformPerspective: 900 });
+    const rx = gsap.quickTo(c, "rotationX", { duration: .5, ease: "power3" }), ry = gsap.quickTo(c, "rotationY", { duration: .5, ease: "power3" });
+    c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 8); });
+    c.addEventListener("pointerleave", () => { rx(0); ry(0); });
+  });
+
+  /* Projects: pinned horizontal scroll with a live counter and progress line */
+  gsap.matchMedia().add("(min-width:900px)", () => {
+    document.documentElement.classList.add("hscroll");
+    const t = $(".work .track"), count = $$(".card").length, pc = $("#pc");
+    const dist = () => t.scrollWidth - innerWidth;
+    gsap.to(t, { x: () => -dist(), ease: "none", scrollTrigger: {
+      trigger: ".work", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+      onUpdate: s => { pc.textContent = "0" + Math.min(count, Math.floor(s.progress * count) + 1) + " / 0" + count; gsap.set("#pline", { scaleX: s.progress }); }
+    } });
+    return () => document.documentElement.classList.remove("hscroll");
+  });
+  addEventListener("load", () => ScrollTrigger.refresh());   // recalc once fonts and layout settle
+}
+</script>
+</body>
+</html>
